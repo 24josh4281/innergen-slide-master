@@ -1,0 +1,106 @@
+{
+ "company": "가람기계(가상)",
+ "industry": "기계 부품",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "가람기계",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S02",
+   "page": 2,
+   "where": "교육의 목적과 구성",
+   "kind": "figure",
+   "value": "12건",
+   "replace_with": "지난해 고객사 자료 요청 건수"
+  },
+  {
+   "id": "S03",
+   "page": 2,
+   "where": "교육의 목적과 구성",
+   "kind": "figure",
+   "value": "5회",
+   "replace_with": "전체 교육 횟수"
+  },
+  {
+   "id": "S04",
+   "page": 2,
+   "where": "교육의 목적과 구성",
+   "kind": "figure",
+   "value": "80명",
+   "replace_with": "전체 수강 인원"
+  },
+  {
+   "id": "S05",
+   "page": 4,
+   "where": "회차별 진행",
+   "kind": "date",
+   "value": "2027년 4월",
+   "replace_with": "경영진 과정 시점"
+  },
+  {
+   "id": "S06",
+   "page": 4,
+   "where": "회차별 진행",
+   "kind": "date",
+   "value": "2027년 5월",
+   "replace_with": "실무자 과정 1회 시점"
+  },
+  {
+   "id": "S07",
+   "page": 4,
+   "where": "회차별 진행",
+   "kind": "date",
+   "value": "2027년 6월",
+   "replace_with": "실무자 과정 2회 시점"
+  },
+  {
+   "id": "S08",
+   "page": 4,
+   "where": "회차별 진행",
+   "kind": "date",
+   "value": "2027년 7월",
+   "replace_with": "전 직원 과정 시점"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 3,
+   "question": "교육 대상은 누구를 중심으로 합니까?",
+   "options": [
+    "실무자",
+    "경영진",
+    "전 직원"
+   ],
+   "affects": "3쪽 과정 구성과 4쪽 회차 배분 — 지금은 실무자 중심으로 가정"
+  },
+  {
+   "id": "Q2",
+   "page": 2,
+   "question": "교육이 필요해진 계기는 무엇입니까?",
+   "options": [
+    "고객사 자료 요청",
+    "규제 대응",
+    "공시·평가 준비"
+   ],
+   "affects": "2쪽 배경과 5쪽 기대 변화 — 지금은 고객사 자료 요청으로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 4,
+   "question": "진행 방식은 어떻게 합니까?",
+   "options": [
+    "집합 교육",
+    "온라인",
+    "집합과 온라인 병행"
+   ],
+   "affects": "4쪽 운영 일정 — 지금은 집합 교육으로 가정"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "company": "그린루프(가상)",
+ "industry": "기후테크(폐플라스틱 재활용)",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "그린루프",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S02",
+   "page": 2,
+   "where": "사업의 핵심",
+   "kind": "figure",
+   "value": "2만 톤",
+   "replace_with": "연 처리 능력"
+  },
+  {
+   "id": "S03",
+   "page": 2,
+   "where": "사업의 핵심",
+   "kind": "figure",
+   "value": "150억 원",
+   "replace_with": "조달하려는 투자금"
+  },
+  {
+   "id": "S04",
+   "page": 2,
+   "where": "사업의 핵심",
+   "kind": "figure",
+   "value": "1.6tCO2eq",
+   "replace_with": "처리량 톤당 감축 효과"
+  },
+  {
+   "id": "S05",
+   "page": 2,
+   "where": "사업의 핵심",
+   "kind": "figure",
+   "value": "2곳",
+   "replace_with": "공급 계약 기업 수"
+  },
+  {
+   "id": "S06",
+   "page": 4,
+   "where": "연도별 처리 계획",
+   "kind": "figure",
+   "value": "1.2만 톤",
+   "replace_with": "첫 해 처리량"
+  },
+  {
+   "id": "S07",
+   "page": 4,
+   "where": "연도별 처리 계획",
+   "kind": "figure",
+   "value": "2.1만 톤",
+   "replace_with": "둘째 해 처리량"
+  },
+  {
+   "id": "S08",
+   "page": 4,
+   "where": "연도별 처리 계획",
+   "kind": "figure",
+   "value": "4.5만 톤",
+   "replace_with": "셋째 해 처리량(거버닝 숫자와 같게)"
+  },
+  {
+   "id": "S09",
+   "page": 4,
+   "where": "연도별 처리 계획",
+   "kind": "date",
+   "value": "2029년",
+   "replace_with": "둘째 공장 가동 연도"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 2,
+   "question": "이 자료는 누구에게 보여 줍니까?",
+   "options": [
+    "투자자",
+    "고객사(원료 구매 기업)",
+    "지자체·공공기관"
+   ],
+   "affects": "표지 부제와 5쪽 투자 요청 — 지금은 투자자로 가정"
+  },
+  {
+   "id": "Q2",
+   "page": 3,
+   "question": "감축 효과는 어떤 기준으로 말합니까?",
+   "options": [
+    "처리량 1톤당 효과",
+    "연간 총 감축량",
+    "제품(기름) 1톤당 효과"
+   ],
+   "affects": "2·3쪽 감축 효과 표현 — 지금은 처리량 1톤당 효과로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 4,
+   "question": "사업 단계는 어디입니까?",
+   "options": [
+    "첫 공장 가동 전",
+    "첫 공장 가동 중",
+    "증설 단계"
+   ],
+   "affects": "4쪽 연도별 계획 — 지금은 첫 공장 시운전 단계로 가정"
+  }
+ ]
+}

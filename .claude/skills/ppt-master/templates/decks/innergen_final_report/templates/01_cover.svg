@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 540" data-pptx-master="innergen-final-master-16x9" data-pptx-master-name="이너젠 블루 바 16:9" data-pptx-layout="innergen-final-cover" data-pptx-layout-name="이너젠 블루 바 표지">
+<rect id="master-bg" x="0" y="0" width="960" height="540" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="cover-accent" x="53" y="123" width="4.3" height="32.6" fill="#2F62F0" data-pptx-layer="layout" data-pptx-editable="false"/>
+<image id="cover-illustration" x="599" y="249.6" width="343.7" height="275.5" xlink:href="../images/innergen_isometric.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<image id="cover-logo" x="65.3" y="443.5" width="95" height="62.4" xlink:href="../images/innergen-logo-cover-blue.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="cover-eyebrow" data-pptx-placeholder="subtitle" data-pptx-placeholder-idx="1" data-pptx-placeholder-bounds="67 122 576 31"><text id="cover-eyebrow-carrier" data-pptx-placeholder-carrier="true" x="67" y="144" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="16" font-weight="700" fill="#518FFF">{{SUBTITLE}}</text></g>
+<g id="cover-title" data-pptx-placeholder="title" data-pptx-placeholder-bounds="65 163 520 110"><text id="cover-title-carrier" data-pptx-placeholder-carrier="true" x="65" y="200" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="32" font-weight="700" fill="#000000">{{TITLE}}</text></g>
+<g id="cover-date" data-pptx-placeholder="date" data-pptx-placeholder-bounds="65 328 384 27"><text id="cover-date-carrier" data-pptx-placeholder-carrier="true" x="65" y="346" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="14.67" font-weight="400" fill="#6B7280">{{DATE}}</text></g>
+</svg>

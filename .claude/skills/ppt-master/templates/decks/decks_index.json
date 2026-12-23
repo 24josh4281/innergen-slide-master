@@ -1,0 +1,58 @@
+{
+  "apple": {
+    "summary": "Apple 계열 모노크롬 미니멀 키노트 — 제품 발표, 브랜드 스토리, 디자인 리뷰, 조용한 프리미엄 톤의 전략 브리핑",
+    "canvas_format": "ppt169",
+    "page_count": 13,
+    "primary_color": "#1D1D1F",
+    "defaults": {
+      "mode": "showcase",
+      "visual_style": "swiss-minimal",
+      "delivery_purpose": "balanced"
+    }
+  },
+  "innercarry": {
+    "summary": "이너캐리 4:3 컴팩트 템플릿 — 거버닝 1줄·본문 12pt 내외(v22 컴팩트), 기본 레이아웃 + 구조화 장표 s01–s58(v24 컨설팅 도식 16종 포함) + 목차·장 구분·교육 장표",
+    "canvas_format": "ppt43",
+    "page_count": 72,
+    "primary_color": "#0B1739"
+  },
+  "innergen": {
+    "summary": "이너젠 네이비 헤더 (ESG·기후 컨설팅 보고서·제안서 13:9, 옛 이름 오리지널) 템플릿 — 격자형·단색 남색형·슬림라인형·제안서형(v35)",
+    "canvas_format": "ppt139",
+    "page_count": 26,
+    "primary_color": "#0F243F",
+    "defaults": {
+      "mode": "briefing",
+      "delivery_purpose": "text"
+    }
+  },
+  "innergen_business": {
+    "summary": "이너젠 라임 포인트 (16:9, 720×405pt, 옛 이름 뉴 · 사업/회사 소개) 컴팩트 템플릿 — 거버닝 1줄·본문 12pt 내외(v22 컴팩트), 기본 레이아웃 + 구조화 장표 s01–s58(v24 컨설팅 도식 16종 포함) + 목차·장 구분·교육 장표",
+    "canvas_format": "ppt169s",
+    "page_count": 72,
+    "primary_color": "#518FFF"
+  },
+  "innergen_final_report": {
+    "summary": "이너젠 블루 바 (16:9, 720×405pt, Pretendard) — 16:9 최종보고 판형. 파란 막대 제목·글머리표 거버닝 두 줄·네이티브 표 본문, PART 목차·간지(전체 목차 + 현재 장 강조), Thank you 맺음",
+    "canvas_format": "ppt169s",
+    "page_count": 5,
+    "primary_color": "#2F62F0"
+  },
+  "innergen_lecture": {
+    "summary": "이너젠 다크 커버 (13:9, 옛 이름 뉴 · 교육/강의) 컴팩트 템플릿 — 거버닝 1줄·본문 12pt 내외(v22 컴팩트), 기본 레이아웃 + 구조화 장표 s01–s58(v24 컨설팅 도식 16종 포함) + 목차·장 구분·교육 장표",
+    "canvas_format": "ppt139",
+    "page_count": 73,
+    "primary_color": "#0B1739"
+  },
+  "mckinsey": {
+    "summary": "McKinsey consulting-style strategy decks — 전략 보고서, 시장/산업 분석, 경영진 브리핑, 실행 로드맵",
+    "canvas_format": "ppt169",
+    "page_count": 10,
+    "primary_color": "#0F2A4A",
+    "defaults": {
+      "mode": "pyramid",
+      "visual_style": "swiss-minimal",
+      "delivery_purpose": "text"
+    }
+  }
+}

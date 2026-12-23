@@ -1,0 +1,13 @@
+docs/handoff/evidence/2026-08-01-pipeline-speed-full-cold-ab/* text eol=lf
+
+# Shell wrappers must keep LF to run on macOS/Linux
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.pdf binary
+
+# Generated host skill stubs are written with LF by sync_codex_stubs.py
+.codex/skills/** text eol=lf
+.gemini/skills/** text eol=lf
+
+# Git hooks run under sh on every OS
+.githooks/* text eol=lf

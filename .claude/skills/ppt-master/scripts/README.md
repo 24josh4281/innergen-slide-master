@@ -1,0 +1,381 @@
+# PPT Master Toolset
+
+This directory contains user-facing scripts for conversion, project setup, direct PPTX template filling, SVG processing, export, recorded narration, and image generation.
+
+## Directory Layout
+
+- Top-level `scripts/`: runnable entry scripts
+- `scripts/source_to_md.py`: unified source-document → Markdown dispatcher
+- `scripts/source_to_md/`: source-document → Markdown routing/batch helpers and backend converters (`_dispatcher.py`, `_batch.py`, `pdf_to_md.py`, `doc_to_md.py`, `excel_to_md.py`, `ppt_to_md.py`, `web_to_md.py`)
+- `scripts/image_backends/`: internal provider implementations used by `image_gen.py`
+- `scripts/tts_backends/`: internal TTS provider implementations used by `notes_to_audio.py`
+- `scripts/template_import/`: internal PPTX reference-preparation helpers used by `pptx_template_import.py`
+- `scripts/svg_finalize/`: internal post-processing helpers used by `finalize_svg.py`
+- `scripts/docs/`: topic-focused script documentation
+- `scripts/assets/`: static assets consumed by scripts
+
+## Quick Start
+
+Typical end-to-end workflow:
+
+```bash
+python3 scripts/source_to_md.py <file-or-url-or-dir> [<file-or-url-or-dir> ...]
+# or direct backend calls:
+python3 scripts/source_to_md/pdf_to_md.py <file.pdf>
+# or
+python3 scripts/source_to_md/ppt_to_md.py <deck.pptx>
+python3 scripts/source_to_md/excel_to_md.py <workbook.xlsx>
+python3 scripts/project_manager.py init <project_name> --format ppt169
+python3 scripts/project_manager.py import-sources <project_path> <source_files_or_dirs...> --move
+python3 scripts/preflight.py  # environment gate — resolve failures before the long run
+python3 scripts/validate_spec.py <project_path>  # after design_spec.md + spec_lock.md are written
+python3 scripts/total_md_split.py <project_path>  # only when speaker notes were requested (opt-in)
+python3 scripts/finalize_svg.py <project_path>  # on-demand: self-contained SVG previews only
+python3 scripts/animation_config.py scaffold <project_path>  # optional object-level animation overrides
+python3 scripts/svg_to_pptx.py <project_path>
+python3 scripts/content_balance_check.py <project_path> --fix  # center top-heavy box content (CB01), report TOC bottom void (CB02)
+python3 scripts/verify_deck.py <project_path>  # final verification gate + one contact-sheet render
+python3 scripts/verify_deck.py <project_path> --no-render  # same checks, render skipped while iterating
+```
+
+## Run Telemetry and A/B Benchmarks
+
+Telemetry is opt-in and always uses an explicit run id. `start` hashes the Git
+commit/diff and fixture once; later events append one bounded JSON line to
+`<project>/analysis/run_events.jsonl`.
+
+```bash
+python3 scripts/run_telemetry.py start <project_path> --run-id run-001 \
+  --repo-root . --fixture <fixture_path> --route main --cache-condition cold
+python3 scripts/run_telemetry.py event <project_path> --run-id run-001 \
+  --stage spec --action start
+python3 scripts/run_telemetry.py event <project_path> --run-id run-001 \
+  --stage spec --action complete
+python3 scripts/run_telemetry.py metrics <project_path> --run-id run-001 \
+  --input-bytes unavailable --input-tokens unavailable --file-reads unavailable \
+  --duplicate-file-reads unavailable --svg-output-bytes 4096 --svg-pages 3 \
+  --tool-turns unavailable --rewrites 0
+python3 scripts/run_telemetry.py end <project_path> --run-id run-001 --outcome ok \
+  --repo-root . --fixture <fixture_path>
+python3 scripts/measure_run.py <project_path> --run-id run-001
+```
+
+The metric snapshot is cumulative and uses a fixed schema: input bytes/tokens,
+file reads/duplicate reads, SVG output bytes/pages, tool turns, and rewrites. A
+comparable run emits exactly one snapshot after the measured work and before
+`end`; zero or multiple snapshots make it diagnostic-only. A run from a dirty
+worktree is retained for diagnosis but is always non-comparable. Use
+`unavailable` (stored as JSON `null`) when the host cannot supply a metric;
+never encode missing instrumentation as zero. `measure_run.py` reports
+available and unavailable keys separately.
+
+`end` re-hashes the same repository and fixture recorded by `start`. A changed
+commit, diff/source identity, fixture, or dirty end state makes the run
+non-comparable. This closes the historical mixed-checkout failure mode where a
+merge or edit landed during a long run.
+
+CLI lifecycle calls are coarse diagnostics: Python process startup is part of
+their overhead and they must not be used to time a short script. Code already
+running in Python should import and reuse `append_event()`; pre-register an
+in-process median-overhead ceiling of 2 ms on the benchmark machine. The A/B
+harness below owns decision-grade subprocess timing.
+
+Without `--run-id`, `measure_run.py` retains the old artifact-mtime view only
+as a non-comparable diagnostic. It never infers the newest telemetry run.
+
+The A/B harness accepts a strict JSON plan whose commands are argv arrays
+(`shell=False`). Each case has one timed command plus optional untimed prepare
+and quality-guard hooks:
+
+```json
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "validate-spec",
+      "stage": "validate_spec",
+      "cache_condition": "none",
+      "quality_mode": "non-artifact",
+      "metric": {
+        "kind": "duration_ms",
+        "name": "validate_duration",
+        "unit": "ms"
+      },
+      "decision": {
+        "kind": "superiority",
+        "direction": "lower",
+        "relative_mcid": 0.10,
+        "absolute_mcid": 2.0
+      },
+      "command": [
+        "{python}",
+        "{repo}/.claude/skills/ppt-master/scripts/validate_spec.py",
+        "{project}"
+      ],
+      "guards": [
+        {
+          "name": "quality-exit-zero",
+          "command": [
+            "{python}",
+            "{repo}/.claude/skills/ppt-master/scripts/validate_spec.py",
+            "{project}"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+```bash
+python3 scripts/benchmark_pipeline_ab.py benchmark_plan.json \
+  --control-repo <baseline_worktree> --treatment-repo <candidate_worktree> \
+  --fixture <fixture_path> --output pipeline_ab.json --pairs 10
+```
+
+Both arms must be clean committed Git worktrees. The harness checks the commit,
+tree, status, and fixture hash before and after every warmup/measured pair. It
+copies both arm projects and verifies both copies before either arm executes;
+source or fixture mutation makes the report non-comparable. Keep the plan,
+fixture, and output report outside both arm worktrees so the harness itself does
+not dirty an arm. Output inside either arm or the fixture, or output that
+overwrites the plan, harness, or telemetry dependency, fails before timing. The
+report records the exact plan, fixture, arm commit/tree, benchmark-harness, and
+local telemetry-dependency SHA-256 values and verifies their end-of-run
+identities.
+
+Every case pre-registers `quality_mode` and `decision`. Use `non-artifact` only
+when the command has no quality-bearing output. `equivalent` requires at least
+one `pair_guards` command that compares the two arm artifacts. `direction` is
+`lower` or `higher`, so positive paired improvement always favors treatment.
+Set decision `kind` to `superiority` and provide `relative_mcid` plus
+`absolute_mcid` to require a positive gain. Set it to `noninferiority` and
+provide `max_relative_regression` plus `max_absolute_regression` to allow a
+pre-registered regression ceiling; at least one threshold must be positive.
+For noninferiority, each paired-bootstrap 95% CI lower bound must be at least
+the negative of its allowed regression. For example, a lower-is-better runtime
+case allowing at most 5% and 500 ms regression uses:
+
+```json
+{
+  "kind": "noninferiority",
+  "direction": "lower",
+  "max_relative_regression": 0.05,
+  "max_absolute_regression": 500.0
+}
+```
+
+Report-level `all_go` is true only when every comparable case is `go`. Exit
+code 0 means the experiment is comparable, not that it passed; merge automation
+must also require `all_go: true`.
+
+`duration_ms` is the default primary metric. For a deterministic low-variance
+bytes/count measure, set metric `kind` to `stdout_number`; the timed command
+must write exactly one finite non-negative number to stdout. A zero treatment
+is valid (for example, zero rewrites); a zero control makes relative improvement
+undefined and the pair non-comparable. A common `command` and
+`prepare` remain the defaults. Explicit `control_command` /
+`treatment_command` and `control_prepare` / `treatment_prepare` arrays may
+override or extend them for pre-registered asymmetric mechanisms; there is no
+branch-name detection.
+
+The harness discards one warmup pair, requires an even count of at least 10
+measured pairs, balances first-arm order with ABBA/BAAB, and reports paired
+median improvement, MAD, and paired-bootstrap 95% confidence intervals. Cache
+conditions (`none`, `cold`, `miss`, `hit`) are summarized separately; a `hit`
+case requires `cache_scope` to be `project` or `cache-dir`. Both the effective
+prepare and timed command for each arm must reference the selected
+`{project}` or `{cache_dir}` placeholder. This prevents a fake cache marker
+outside the mechanism being measured. For example, project-local pass stamps
+pre-register:
+
+```json
+{
+  "cache_condition": "hit",
+  "cache_scope": "project",
+  "prepare": [["{python}", "prepare_stamp.py", "{project}"]],
+  "command": ["{python}", "check_stamp.py", "{project}"]
+}
+```
+
+Do not provide `cache_scope` for non-`hit` cases. The report records the
+normalized scope per case. No outlier is deleted or replaced, and any command,
+guard, or integrity failure makes the report non-comparable. Run the suite
+serially on one otherwise-idle host; the report records that host and runtime
+platform.
+
+Repository update:
+
+```bash
+python3 scripts/update_repo.py
+```
+
+## Script Index
+
+| Area | Primary scripts | Documentation |
+|------|-----------------|---------------|
+| Conversion | `source_to_md.py`, `source_to_md/pdf_to_md.py`, `source_to_md/doc_to_md.py`, `source_to_md/excel_to_md.py`, `source_to_md/ppt_to_md.py`, `source_to_md/web_to_md.py`, `pptx_intake.py`, `pptx_to_svg.py` | [docs/conversion.md](./docs/conversion.md) |
+| Content intake | `presentation_intake.py` (report/business questions, 16-type outlines and evidence-link checks); `confirm_ui/content_intake.py` + `static/content_intake.js` (v27 chapter notes/local files → complete overview → existing final confirmation; no slide generation) | [docs/presentation_intake.md](./docs/presentation_intake.md); [runtime intake](../references/presentation-intake.md); [UI contract](./docs/confirm_ui.md) |
+| Project management | `project_manager.py`, `batch_validate.py`, `generate_examples_index.py`, `error_helper.py`, `pptx_template_import.py`, `template_fill_pptx.py`, `native_enhance_pptx.py`, `project_status.py` (status board for every `projects/*` deck: stage, re-export needed, stalled → `projects/_dashboard/작성현황.html` + `status.json`; also the CODEX hub "Slide Master 작성현황" tab) | [docs/project.md](./docs/project.md) |
+| SVG pipeline | `preset_shape_svg.py`, `svg_authoring_view.py`, `finalize_svg.py`, `svg_to_pptx.py`, `template_preview_pptx.py`, `consulting_diagram.py` (INNerGEN v24 data-driven diagram geometry), `report_diagrams.py` (INNerGEN v30 kickoff/interim/final report diagrams: schedule, procedure, status, issues, scope → family-fitted content SVG), `omml_math.py` (LaTeX subset → OMML; SVG `<text data-pptx-equation>` exports as a native editable PowerPoint equation), `office_equations.py` (reduction scenario equations and monitoring parameters as editable Word/PPT equations: `docx` (`--kind methodology|business_plan` skeletons), `inject-docx` (markers or plain subscript formulas in an existing Word draft; back end `docx_equations.py`), `inject-pptx`, `verify`), `math_shorthand.py` (rough-text formulas such as `BE_MFG,y = sum_j(Q_PJ,j,y * QW_BL,j)` → LaTeX subset), `monitoring_plan.py` (plan → auto symbol/monitoring/데이터·인자 tables in KCS or 환경부 외부사업 form: `import`, `from-text`, `check`, `docx`, `pptx`, `spec`), `equation_editor/` (local web editor; skill `reduction-equations`), `build_reduction_equations_package.py` (standalone `reduction-equations` package folder + skill ZIP, `--out <repo> --check`), `total_md_split.py`, `svg_quality_checker.py`, `extract_svg_assets.py`, `animation_config.py`, `notes_to_audio.py` | [docs/svg-pipeline.md](./docs/svg-pipeline.md); [native preset authoring](../references/native-shape-authoring.md) |
+| PPTX transitions | `pptx_transitions.py` | [docs/pptx-transitions.md](./docs/pptx-transitions.md) |
+| PPTX animations | `pptx_animations.py`, `animation_config.py` | [docs/pptx-animations.md](./docs/pptx-animations.md) |
+| Spec maintenance | `update_spec.py` | [docs/update_spec.md](./docs/update_spec.md) |
+| Pipeline gates | `preflight.py` (environment, after project init), `validate_spec.py` (planning artifacts, after Step 4 spec output), `verify_deck.py` (final deck verification after Step 7, including the one-pass contact-sheet render; add `--no-render` only to skip that render while re-exporting during iteration) | script docstrings |
+| Run measurement | `run_telemetry.py`, `measure_run.py`, `benchmark_pipeline_ab.py` | section above; script docstrings |
+| Image tools | `image_gen.py`, `latex_render.py`, `analyze_images.py`, `gemini_watermark_remover.py` | [docs/image.md](./docs/image.md) |
+| Repo maintenance | `setup_env.py` (create `.venv`, install requirements and bundled fonts, sync host stubs, best-effort install playwright / OfficeCLI / Codex CLI (Node.js LTS via winget when npm is missing), export a two-page self-test deck and print the Korean `설치 결과` summary; `--check` re-verifies, `--deps-if-changed` is the git-hook dependency sync; wrapped by root `setup.ps1` (installs Python via winget when missing) / `setup.sh`; user guide root `설치안내.md`), `build_chat_skill.py` (package the standalone `innergen-deck` skill ZIP for claude.ai chat upload from `chat_skill/`), `build_design_system.py` (package the INNerGEN design system — tokens, fonts, layouts, `@dsCard` previews — for Claude Design), `claude_bundles.py` (build both, track built vs uploaded per machine; run by setup and by `.githooks/post-merge` / `post-rewrite` after each pull, and by `.github/workflows/claude-bundles.yml` to refresh the `claude-bundles` release), `update_repo.py`, `sync_codex_stubs.py` (regenerate the `.codex/skills` Codex and `.gemini/skills` Gemini CLI discovery stubs after editing canonical skill frontmatter; `--check` is enforced by `preflight.py`), `check_runtime_contracts.py` (standalone contributor drift diagnostic; not a preflight gate) | README install/update section; script docstrings |
+| Troubleshooting | validation, preview, export, dependency issues | [docs/troubleshooting.md](./docs/troubleshooting.md) |
+
+## High-Frequency Commands
+
+Conversion:
+
+```bash
+python3 scripts/source_to_md.py <file-or-url-or-dir> [<file-or-url-or-dir> ...]
+python3 scripts/source_to_md/pdf_to_md.py <file.pdf>
+python3 scripts/source_to_md/ppt_to_md.py <deck.pptx>
+python3 scripts/source_to_md/doc_to_md.py <file.docx>
+python3 scripts/source_to_md/excel_to_md.py <workbook.xlsx>
+python3 scripts/source_to_md/web_to_md.py <url>
+python3 scripts/pptx_to_svg.py <deck.pptx> -o <output_dir>  # reconstruction/reference SVG import
+```
+
+Project setup:
+
+```bash
+python3 scripts/project_manager.py init <project_name> --format ppt169
+python3 scripts/project_manager.py import-sources <project_path> <source_files_or_dirs...> --move
+python3 scripts/project_manager.py validate <project_path>
+```
+
+Template source import:
+
+```bash
+python3 scripts/pptx_template_import.py <template.pptx>
+python3 scripts/pptx_template_import.py <template.pptx> --manifest-only
+python3 scripts/pptx_template_import.py <template.pptx> --inheritance-mode both
+python3 scripts/svg_authoring_view.py <imported-svg-or-dir> -o <output-dir>
+python3 scripts/template_preview_pptx.py <template_workspace>
+python3 scripts/template_preview_pptx.py <legacy_template_workspace> --visual-only
+```
+
+`svg_authoring_view.py` creates a lightweight, non-destructive inspection copy
+of PPTX-imported SVGs. It removes embedded `txbody` payloads,
+duplicate hidden geometry carriers, and import-identity attributes from the
+copy while retaining visible fallback geometry, text, images, stable element
+ids, root Master/Layout markers, and supported compact native-shape intent.
+Relative local image references are rewritten so the projected copy still
+renders from its new location. The full imported SVG remains unchanged and is
+the evidence source for mirror restoration; the projection is inspection-only.
+The exporter never reads the import workspace or the projection. A projected
+view is not a final template or release export source.
+
+`template_preview_pptx.py` reads a template workspace, exports every `templates/*.svg` prototype as one structured review slide, and verifies the resulting Master/Layout package. This is an on-demand review action: its default output is `exports/<template_id>_template_preview.pptx`, and that directory need not exist before the command runs. It refuses an existing output unless an intentional re-export passes `--force`. `--visual-only` is an explicit migration aid for legacy SVG rosters: it creates a slide-local visual review deck without validating or claiming a reusable Master/Layout contract. New structured templates use the default mode when a review deck is requested.
+
+Template fill (direct PPTX, no SVG conversion):
+
+```bash
+python3 scripts/project_manager.py init <project_name> --format ppt169
+python3 scripts/project_manager.py import-sources <project_path> <source.pptx> <material...>
+# Manual fallback when import-sources did not produce analysis/<stem>.slide_library.json:
+python3 scripts/template_fill_pptx.py analyze <project_path>/sources/<source.pptx> -o <project_path>/analysis/<stem>.slide_library.json
+python3 scripts/template_fill_pptx.py scaffold <project_path>/analysis/<stem>.slide_library.json -o <project_path>/analysis/fill_plan.json --slides "1,3,4"
+python3 scripts/template_fill_pptx.py check-plan <project_path>/analysis/<stem>.slide_library.json <project_path>/analysis/fill_plan.json -o <project_path>/analysis/check_report.json
+python3 scripts/template_fill_pptx.py apply <project_path>/sources/<source.pptx> <project_path>/analysis/fill_plan.json -o <project_path>/exports/filled.pptx
+python3 scripts/template_fill_pptx.py validate <project_path>
+```
+
+`apply` requires `fill_plan.json` to have top-level `"status": "confirmed"` unless `--force` is passed. It automatically writes `filled_YYYYMMDD_HHMMSS.pptx` unless the output stem already ends with a timestamp. It applies a `fade` page transition by default; `--transition <effect>` (fade/push/wipe/split/strips/cover/random, `--transition-duration` in seconds) changes it, `--transition none` removes it, `--transition keep` preserves the source transitions, and a per-slide `transition` field in the plan overrides whatever the CLI selects.
+
+Native existing-PPTX enhancement (direct PPTX, no SVG conversion):
+
+```bash
+python3 scripts/native_enhance_pptx.py init <source.pptx> --name <project_slug>
+python3 scripts/native_enhance_pptx.py plan <project_path>
+python3 scripts/native_enhance_pptx.py validate <project_path>
+python3 scripts/native_enhance_pptx.py apply <project_path>
+```
+
+Native preset shape authoring (one registry-backed fragment on stdout):
+
+```bash
+python3 scripts/preset_shape_svg.py list --search arrow
+python3 scripts/preset_shape_svg.py describe rightArrow
+python3 scripts/preset_shape_svg.py render rightArrow --id process-arrow --frame 120 180 240 96 --fill '#2563EB'
+```
+
+The helper never writes a page or project file. Select one exact semantic stock-shape match, inspect the emitted fragment, and insert it into the hand-authored SVG with the normal patch workflow. Keep ordinary rectangles, ellipses, freeform geometry, charts, icons, and ambiguous silhouettes as regular SVG. See [`references/native-shape-authoring.md`](../references/native-shape-authoring.md) for the selection and metadata contract.
+
+Post-processing and export:
+
+```bash
+python3 scripts/extract_svg_assets.py <svg_dir> --icons-dir <icons_dir> --inplace --id-prefix <prefix>  # optional: shrink imported/reference SVGs before AI review
+python3 scripts/total_md_split.py <project_path>  # only when notes were requested
+python3 scripts/finalize_svg.py <project_path>  # only when svg_final/ previews are requested
+python3 scripts/svg_to_pptx.py <project_path>
+```
+
+`finalize_svg.py` optimizes raster images by default using `2x` display pixels and max `2560px`. Native `svg_to_pptx.py` defaults to `--image-sizing cap`: only oversized full source images are reduced to max `2560px`, so later PowerPoint resizing keeps more image detail. Use `svg_to_pptx.py --image-sizing display --image-scale 2` only for aggressive size reduction, or `--no-image-optimize` when the native PPTX must embed original image bytes.
+
+`finalize_svg.py` is on-demand because native export reads `svg_output/` directly. Run it when the user or another workflow needs the self-contained `svg_final/` visual preview; those SVGs may be opened directly or inserted into PowerPoint as SVG pictures. The only supported generated-PPTX path is `svg_output/` through the project SVG-to-DrawingML converter; `-s final` is diagnostic-only, and PowerPoint's manual Convert-to-Shape operation is unsupported.
+
+For SVG-authoring routes, `svg_output/` is the complete visible page-design source: every exported text, image, shape, background, and template-derived layout element is present in the page SVG or explicitly referenced by it. Export may translate represented content into Master/Layout/Slide parts or native objects, but it does not retrieve missing visible content from templates or planning files. Speaker notes, animation, narration, transitions, the `ppt-template-fill` skill, and `native-enhance-pptx` remain separately owned capabilities.
+
+Native `svg_to_pptx.py` release export reads the project's explicit structure mode. Free-design and brand-only projects use `flat`, omit Master/Layout mappings and SVG structure metadata, and keep every represented object Slide-local under PowerPoint's default Master and Blank Layout. Deck/layout template projects use `structured`: each such project supplies a complete Master roster and page-to-Master/Layout mapping before SVG generation, and every SVG root repeats that identity. Fixed Master/Layout visuals are direct atomic children; reusable slots are top-level groups with positive design-zone bounds plus one compatible carrier. Composite `object` regions use explicit proxy binding, and zero-slot Layouts are valid.
+
+Structured template export compiles only the declared structure, maps locked typography/colors into PowerPoint defaults, creates the named Master/Layout parts, and reads the package back before publication. It never clusters pages, promotes repeated chrome heuristically, or invents placeholders. Flat export is the normal free-design/brand-only route and performs no promotion or deduplication.
+
+Template `page_layouts` records input provenance. Strict preserves its Master/Layout/slot contract; adaptive retains its Master and may use a new Layout key only when fixed Layout atoms or slot topology/bounds change. `standard` / `fidelity` author new SVGs and a new Master/Layout/slot contract. `mirror` restores the source identities and parentage without semantic synthesis, while mechanically expanding fixed-layer group wrappers into the direct atoms required by the structured contract.
+
+Legacy structured/template contracts using `baseline`, `template`, `preserve`, `layout_strategy`, `data-pptx-layout-kind`, `distilled`/`utility`, direct atomic placeholders, or incomplete root Master identity must run [`restore-pptx-structure`](../workflows/restore-pptx-structure.md) before release export. Explicit flat free-design/brand-only projects intentionally omit root Master identity.
+
+`pptx_to_svg.py` annotates verified text-grid tables and conservative chart data with `data-pptx-native` metadata. Table import covers exact physical row/grid topology, canonical rectangular merges, safe solid/no-fill per-side borders, plain multi-paragraph cells, and a closed run-rich paragraph schema. Each rich run requires `text` and may use only `bold`, `italic`, `underline`, `strike`, `color`, `font_size`, one `font_family`, `lang`, and `alt_lang`. A merge must use the exact `rowSpan` / `gridSpan` / `hMerge` / `vMerge` physical topology with empty merge slaves. Presentation-only source run XML normalizes, while relationship-bearing text, extensions, line breaks, fields, tabs, bullets, broken text topology, unsafe border XML, non-solid fills, and other merge encodings remain fallback-only. For table style `{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}`, the normalized SVG fallback resolves `wholeTbl`, `firstRow`, horizontal banding, theme colors/fonts, and direct cell/run overrides; other built-in/custom style families are not implied.
+
+Supported parsed column/bar/line/area, pie/doughnut, scatter, and bubble charts without a baked preview receive a deterministic readable fallback marked `data-pptx-visual-status="normalized"`. The importer additionally activates verified column/line/area combo charts, canonical OHLC stock charts, area charts with numeric date axes, verified scatter/bubble charts whose two value axes fit the closed `axes.x` / `axes.y` contract, radar charts, safe `of_pie` `serLines`, axis/title/legend normalization, and validated bar/column gap/overlap cases. Combo plots may retain independent primary/secondary category caches and workbook ranges. Both the category/value and XY contracts retain kind/position/visibility/label position/number format/min/max/major unit/reverse/major gridlines for native read-back. Scatter import derives effective `scatter_style` from uniform per-series line/marker/smooth state. The normalized XY fallback consumes only the two major-gridline flags; the C4/C5 additions do not expand the normalized renderer. `gapWidth` is accepted only as an integer in `0..500` and `overlap` only as an integer in `-100..100`; both normalize in native output, while malformed or out-of-range values fail closed. Safe common series paint forms and theme scheme colors are resolved; unknown series paint/style XML outside the explicit normalization boundaries still fails closed. Safe stock series style may pass the structural gate, but stock series, `hiLowLines`, and up-down bar local styling can still normalize under the editable-first contract. The editable native replacement remains allowed to normalize unmodeled no-fill/alpha/line/marker details and reports the route-level loss risk. Chart title/legend/axis titles and supported data-label flags are retained when the current schema can represent them. Fallback-only objects keep rendered SVG content or a baked chart preview and carry `data-pptx-native-status`, which validation and `--native-objects` export report as a warning. An active marker without a renderer keeps `data-pptx-visual-status="placeholder"` plus `data-pptx-route-status="reconstruction-only"`; default export keeps the placeholder and native opt-in may still reconstruct it.
+
+The ChartEx importer accepts exactly the validated treemap, sunburst, histogram, pareto, box-whisker, waterfall, and funnel data models. Supported hierarchy/category/value/series/subtotal data round-trips to native output; source style, axes, labels, and binning may normalize. Numeric caches must be non-empty and finite with exact contiguous point topology. This is not arbitrary ChartEx import or presentation fidelity, and the ChartEx native writer still only promises valid payload palette entries rather than full source styling.
+
+Active imported table/chart markers carry `data-pptx-fallback-sha256`. Visible fallback edits, reachable SVG fragment-definition changes, marker-local reference-target changes, and marker transforms make the baseline stale: the mandatory quality checker warns, default export remains available, and `--native-objects` fails instead of discarding the SVG edit. Legacy markers without a baseline remain convertible with a checker/native-route warning.
+
+Exporter-canonical classic charts also recover canonical solid series/slice
+colors and exact one- or two-paragraph title styling; two paragraphs retain
+their `title` / `subtitle` roles. Slide-number fields resolve to the display
+number defined by `firstSlideNum`; standalone master/layout SVGs retain their
+literal field fallback because they are shared by multiple slides.
+
+Image generation:
+
+```bash
+python3 scripts/latex_render.py <project_path>
+python3 scripts/latex_render.py <project_path> --providers codecogs,quicklatex,mathpad,wikimedia
+python3 scripts/image_gen.py "A modern futuristic workspace"
+python3 scripts/image_gen.py --list-backends
+python3 scripts/analyze_images.py <project_path>/images
+```
+
+Repository update:
+
+```bash
+python3 scripts/update_repo.py
+python3 scripts/update_repo.py --skip-pip
+```
+
+## Recommendations
+
+- Keep one user-facing entry point per workflow at the top level of `scripts/`
+- Move provider-specific or helper internals into subdirectories
+- Prefer the unified entry points `project_manager.py`, `finalize_svg.py`, and `image_gen.py`
+- Use `svg_output/` for the only supported native PPTX export and `svg_final/` for self-contained SVG visual preview / picture insertion
+
+## Related Docs
+
+- [Conversion Tools](./docs/conversion.md)
+- [Project Tools](./docs/project.md)
+- [SVG Pipeline Tools](./docs/svg-pipeline.md)
+- [PPTX Transition Core](./docs/pptx-transitions.md)
+- [Image Tools](./docs/image.md)
+- [Troubleshooting](./docs/troubleshooting.md)
+- [Skill Entry](../SKILL.md)
+
+_Last updated: 2026-07-11_

@@ -1,0 +1,106 @@
+{
+ "company": "세움건설(가상)",
+ "industry": "건설",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "세움건설",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S02",
+   "page": 2,
+   "where": "진단 결과와 개선 방향",
+   "kind": "figure",
+   "value": "B+등급",
+   "replace_with": "현재 종합 등급"
+  },
+  {
+   "id": "S03",
+   "page": 2,
+   "where": "진단 결과와 개선 방향",
+   "kind": "figure",
+   "value": "36개",
+   "replace_with": "감점 항목 수"
+  },
+  {
+   "id": "S04",
+   "page": 2,
+   "where": "진단 결과와 개선 방향",
+   "kind": "figure",
+   "value": "18개",
+   "replace_with": "미공개로 인한 감점 항목 수"
+  },
+  {
+   "id": "S05",
+   "page": 2,
+   "where": "진단 결과와 개선 방향",
+   "kind": "figure",
+   "value": "A등급",
+   "replace_with": "목표 등급"
+  },
+  {
+   "id": "S06",
+   "page": 3,
+   "where": "영역별 득점률",
+   "kind": "figure",
+   "value": "48%",
+   "replace_with": "환경 영역 득점률"
+  },
+  {
+   "id": "S07",
+   "page": 3,
+   "where": "영역별 득점률",
+   "kind": "figure",
+   "value": "62%",
+   "replace_with": "사회 영역 득점률"
+  },
+  {
+   "id": "S08",
+   "page": 3,
+   "where": "영역별 득점률",
+   "kind": "figure",
+   "value": "71%",
+   "replace_with": "지배구조 영역 득점률"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 2,
+   "question": "어느 평가를 가장 중요하게 보십니까?",
+   "options": [
+    "국내 평가기관",
+    "해외 평가기관",
+    "발주처·금융기관의 자체 평가"
+   ],
+   "affects": "2쪽 기대 효과와 출처 표기 — 지금은 국내 평가기관으로 가정"
+  },
+  {
+   "id": "Q2",
+   "page": 4,
+   "question": "개선 과제를 고를 때 무엇을 먼저 봅니까?",
+   "options": [
+    "점수 효과",
+    "실행 용이성",
+    "발주처 요구"
+   ],
+   "affects": "4쪽 매트릭스의 축과 우선 과제 — 지금은 점수 효과와 실행 용이성으로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 5,
+   "question": "과제를 총괄하는 부서는 어디입니까?",
+   "options": [
+    "기획 부서",
+    "환경·안전 부서",
+    "별도 전담 조직"
+   ],
+   "affects": "5쪽 부서별 과제의 순서 — 지금은 기획 부서로 가정"
+  }
+ ]
+}

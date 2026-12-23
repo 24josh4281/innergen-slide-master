@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 720" data-pptx-master="innergen-master-13x9" data-pptx-master-name="이너젠 오리지널 13:9" data-pptx-layout="innergen-proposal-chapter" data-pptx-layout-name="이너젠 오리지널 제안 장 구분">
+<rect id="master-bg" x="0" y="0" width="1040" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+<line id="faint-h-11" x1="0" y1="11" x2="1040" y2="11" stroke="#F2F2F2" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="faint-h-25" x1="0" y1="25" x2="1040" y2="25" stroke="#F2F2F2" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<path id="header-strip" d="M0 53.3 H866.7 L853.3 66.7 H0 Z" fill="#0F243F" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-16" x1="16" y1="54" x2="16" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-32" x1="32" y1="54" x2="32" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-48" x1="48" y1="54" x2="48" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-64" x1="64" y1="54" x2="64" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-80" x1="80" y1="54" x2="80" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-96" x1="96" y1="54" x2="96" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-112" x1="112" y1="54" x2="112" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-128" x1="128" y1="54" x2="128" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-144" x1="144" y1="54" x2="144" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-160" x1="160" y1="54" x2="160" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-176" x1="176" y1="54" x2="176" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-192" x1="192" y1="54" x2="192" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-208" x1="208" y1="54" x2="208" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-224" x1="224" y1="54" x2="224" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-240" x1="240" y1="54" x2="240" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-256" x1="256" y1="54" x2="256" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-272" x1="272" y1="54" x2="272" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-288" x1="288" y1="54" x2="288" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-304" x1="304" y1="54" x2="304" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-320" x1="320" y1="54" x2="320" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-336" x1="336" y1="54" x2="336" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-352" x1="352" y1="54" x2="352" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-368" x1="368" y1="54" x2="368" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-384" x1="384" y1="54" x2="384" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-400" x1="400" y1="54" x2="400" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-416" x1="416" y1="54" x2="416" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-432" x1="432" y1="54" x2="432" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-448" x1="448" y1="54" x2="448" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-464" x1="464" y1="54" x2="464" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-480" x1="480" y1="54" x2="480" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-496" x1="496" y1="54" x2="496" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-512" x1="512" y1="54" x2="512" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-528" x1="528" y1="54" x2="528" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-544" x1="544" y1="54" x2="544" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-560" x1="560" y1="54" x2="560" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-576" x1="576" y1="54" x2="576" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-592" x1="592" y1="54" x2="592" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-608" x1="608" y1="54" x2="608" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-624" x1="624" y1="54" x2="624" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-640" x1="640" y1="54" x2="640" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-656" x1="656" y1="54" x2="656" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-672" x1="672" y1="54" x2="672" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-688" x1="688" y1="54" x2="688" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-704" x1="704" y1="54" x2="704" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-720" x1="720" y1="54" x2="720" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-736" x1="736" y1="54" x2="736" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-752" x1="752" y1="54" x2="752" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-768" x1="768" y1="54" x2="768" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-784" x1="784" y1="54" x2="784" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-800" x1="800" y1="54" x2="800" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-816" x1="816" y1="54" x2="816" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-832" x1="832" y1="54" x2="832" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-v-848" x1="848" y1="54" x2="848" y2="66" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="header-grid-h" x1="0" y1="60" x2="858" y2="60" stroke="#2E4059" stroke-width="0.6" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="faint-h-661" x1="0" y1="661" x2="1040" y2="661" stroke="#F2F2F2" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="faint-h-676" x1="0" y1="676" x2="1040" y2="676" stroke="#F2F2F2" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="faint-h-692" x1="0" y1="692" x2="1040" y2="692" stroke="#F2F2F2" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="faint-h-707" x1="0" y1="707" x2="1040" y2="707" stroke="#F2F2F2" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<image id="footer-logo" x="30" y="666" width="72" height="44" xlink:href="../images/innergen-logo-cover-blue.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<text id="footer-tagline" x="116" y="693" font-family="IBM Plex Sans KR, sans-serif" font-size="10.67" font-weight="700" fill="#000000" data-pptx-layer="layout" data-pptx-editable="false">Innovative Ideas │ Better Solution</text>
+<text id="footer-copyright" x="1013" y="693" text-anchor="end" font-family="IBM Plex Sans KR, sans-serif" font-size="10.67" font-weight="400" fill="#7F7F7F" data-pptx-layer="layout" data-pptx-editable="false">Copyright © 2026 INNerGEN Co Ltd. All rights reserved.</text>
+<image id="contents-logo" x="110" y="200" width="300" height="300" xlink:href="../images/innergen-logo-cover-blue.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="toc-rule-1" x1="640" y1="226" x2="990" y2="226" stroke="#BFBFBF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="toc-rule-2" x1="640" y1="302" x2="990" y2="302" stroke="#BFBFBF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="toc-rule-3" x1="640" y1="378" x2="990" y2="378" stroke="#BFBFBF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="toc-rule-4" x1="640" y1="454" x2="990" y2="454" stroke="#BFBFBF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="page-number" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="490 676 60 24"><text id="page-number-carrier" data-pptx-placeholder-carrier="true" x="520" y="693" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="400" fill="#000000">{{PAGE_NUM}}</text></g>
+<g id="contents-title" data-pptx-placeholder="title" data-pptx-placeholder-bounds="20 6 760 44"><text id="contents-title-carrier" data-pptx-placeholder-carrier="true" x="23" y="39" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="26.67" font-weight="700" fill="#000000">CONTENTS</text></g>
+<g id="toc-item-1" data-pptx-placeholder="body" data-pptx-placeholder-idx="1" data-pptx-placeholder-bounds="640 180 350 40"><text id="toc-item-1-carrier" data-pptx-placeholder-carrier="true" x="645" y="210" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="24" font-weight="700" fill="#0F243F">I. {{TOC_ITEM_1_TITLE}}</text></g>
+<g id="toc-item-2" data-pptx-placeholder="body" data-pptx-placeholder-idx="2" data-pptx-placeholder-bounds="640 256 350 40"><text id="toc-item-2-carrier" data-pptx-placeholder-carrier="true" x="645" y="286" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="24" font-weight="400" fill="#A6A6A6">II. {{TOC_ITEM_2_TITLE}}</text></g>
+<g id="toc-item-3" data-pptx-placeholder="body" data-pptx-placeholder-idx="3" data-pptx-placeholder-bounds="640 332 350 40"><text id="toc-item-3-carrier" data-pptx-placeholder-carrier="true" x="645" y="362" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="24" font-weight="400" fill="#A6A6A6">III. {{TOC_ITEM_3_TITLE}}</text></g>
+<g id="toc-item-4" data-pptx-placeholder="body" data-pptx-placeholder-idx="4" data-pptx-placeholder-bounds="640 408 350 40"><text id="toc-item-4-carrier" data-pptx-placeholder-carrier="true" x="645" y="438" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="24" font-weight="400" fill="#A6A6A6">IV. {{TOC_ITEM_4_TITLE}}</text></g>
+</svg>

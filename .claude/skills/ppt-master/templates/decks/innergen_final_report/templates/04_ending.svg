@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 540" data-pptx-master="innergen-final-master-16x9" data-pptx-master-name="이너젠 블루 바 16:9" data-pptx-layout="innergen-final-ending" data-pptx-layout-name="이너젠 블루 바 맺음">
+<rect id="master-bg" x="0" y="0" width="960" height="540" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+<text id="contact-heading" x="51.4" y="262" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="18.67" font-weight="700" fill="#595959" data-pptx-layer="layout" data-pptx-editable="false">Contact Us</text>
+<image id="ending-illustration" x="599" y="249.6" width="343.7" height="275.5" xlink:href="../images/innergen_isometric.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<image id="ending-logo" x="65.3" y="443.5" width="95" height="62.4" xlink:href="../images/innergen-logo-cover-blue.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="ending-title" data-pptx-placeholder="title" data-pptx-placeholder-bounds="51 44 818 116"><text id="ending-title-carrier" data-pptx-placeholder-carrier="true" x="460" y="135" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="88" font-weight="700" letter-spacing="4" fill="#0F243F">{{THANK_YOU}}</text></g>
+<g id="contact-info" data-pptx-placeholder="body" data-pptx-placeholder-idx="1" data-pptx-placeholder-bounds="51 276 300 110"><text id="contact-info-carrier" data-pptx-placeholder-carrier="true" x="51.4" y="296" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="400" fill="#000000">{{CONTACT_INFO}}</text></g>
+</svg>

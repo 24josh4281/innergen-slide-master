@@ -1,0 +1,45 @@
+{
+  "generator": {
+    "innergen_basic": {
+      "pages": 23,
+      "noted": []
+    },
+    "innergen_business": {
+      "pages": 23,
+      "noted": []
+    },
+    "innergen_lecture": {
+      "pages": 23,
+      "noted": []
+    },
+    "innercarry": {
+      "pages": 23,
+      "noted": [
+        "cause/chain",
+        "cause/steps",
+        "cause/table",
+        "comparison/cards",
+        "comparison/table",
+        "comparison/two_column",
+        "hierarchy/layers",
+        "hierarchy/table",
+        "hierarchy/tree",
+        "matrix/bars",
+        "matrix/matrix",
+        "matrix/table",
+        "parallel/cards",
+        "parallel/hub",
+        "parallel/table",
+        "quantity/bars",
+        "quantity/cards",
+        "quantity/kpi",
+        "quantity/table",
+        "sequence/chevron",
+        "sequence/steps",
+        "sequence/table",
+        "sequence/timeline"
+      ]
+    }
+  },
+  "decks": {}
+}

@@ -1,0 +1,206 @@
+{
+ "company": "한빛케미칼(가상)",
+ "industry": "석유화학",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "한빛케미칼",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S03",
+   "page": 3,
+   "where": "막대 1",
+   "kind": "figure",
+   "value": "12.4",
+   "replace_with": "첫 해 배출권 부족량(만 톤)",
+   "linked": [
+    "S04",
+    "S05"
+   ]
+  },
+  {
+   "id": "S04",
+   "page": 3,
+   "where": "막대 2",
+   "kind": "figure",
+   "value": "18.7",
+   "replace_with": "둘째 해 배출권 부족량(만 톤)",
+   "linked": [
+    "S03",
+    "S05"
+   ]
+  },
+  {
+   "id": "S05",
+   "page": 3,
+   "where": "거버닝·막대 3",
+   "kind": "figure",
+   "value": "26.3",
+   "replace_with": "셋째 해 배출권 부족량(만 톤), 거버닝 숫자와 같게",
+   "linked": [
+    "S03",
+    "S04",
+    "S18"
+   ]
+  },
+  {
+   "id": "S06",
+   "page": 4,
+   "where": "시간축 1",
+   "kind": "date",
+   "value": "2027년 2월",
+   "replace_with": "부족 전망을 처음 보고한 시점"
+  },
+  {
+   "id": "S07",
+   "page": 4,
+   "where": "시간축 2",
+   "kind": "date",
+   "value": "2027년 4월",
+   "replace_with": "감축 과제를 발굴한 시점"
+  },
+  {
+   "id": "S08",
+   "page": 4,
+   "where": "시간축 3",
+   "kind": "date",
+   "value": "2027년 7월",
+   "replace_with": "대안을 검토한 시점"
+  },
+  {
+   "id": "S09",
+   "page": 4,
+   "where": "시간축 4",
+   "kind": "date",
+   "value": "2027년 10월",
+   "replace_with": "이사회 상정 시점"
+  },
+  {
+   "id": "S10",
+   "page": 4,
+   "where": "거버닝",
+   "kind": "figure",
+   "value": "8개월",
+   "replace_with": "첫 보고부터 상정까지 걸린 기간"
+  },
+  {
+   "id": "S11",
+   "page": 6,
+   "where": "연료 전환 카드",
+   "kind": "figure",
+   "value": "480억 원",
+   "replace_with": "연료 전환 투자비",
+   "linked": [
+    "S17",
+    "S19"
+   ]
+  },
+  {
+   "id": "S12",
+   "page": 6,
+   "where": "연료 전환 카드",
+   "kind": "figure",
+   "value": "9.5만 톤",
+   "replace_with": "연료 전환 연 감축량"
+  },
+  {
+   "id": "S13",
+   "page": 6,
+   "where": "재생에너지 카드",
+   "kind": "figure",
+   "value": "20년",
+   "replace_with": "전력구매계약 기간"
+  },
+  {
+   "id": "S14",
+   "page": 6,
+   "where": "재생에너지 카드",
+   "kind": "figure",
+   "value": "6.8만 톤",
+   "replace_with": "재생에너지 계약 연 감축량"
+  },
+  {
+   "id": "S15",
+   "page": 6,
+   "where": "배출권 구매 카드",
+   "kind": "figure",
+   "value": "70억 원",
+   "replace_with": "연 배출권 구매 비용"
+  },
+  {
+   "id": "S17",
+   "page": 9,
+   "where": "투자 승인 행",
+   "kind": "figure",
+   "value": "480억 원",
+   "replace_with": "승인 요청 투자비(6쪽과 같게)",
+   "linked": [
+    "S11",
+    "S19"
+   ]
+  },
+  {
+   "id": "S18",
+   "page": 2,
+   "where": "요약 상황 카드",
+   "kind": "figure",
+   "value": "26.3만 톤",
+   "replace_with": "셋째 해 부족량(3쪽과 같게)",
+   "linked": [
+    "S05"
+   ]
+  },
+  {
+   "id": "S19",
+   "page": 2,
+   "where": "요약 결정 사항 카드",
+   "kind": "figure",
+   "value": "480억 원",
+   "replace_with": "승인 요청 투자비(6·9쪽과 같게)",
+   "linked": [
+    "S11",
+    "S17"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 8,
+   "question": "대안을 고를 때 가장 크게 본 기준은 무엇입니까?",
+   "options": [
+    "비용(투자비·구매비)",
+    "일정(언제까지 줄여야 하는가)",
+    "가격 변동 위험 줄이기"
+   ],
+   "affects": "7·8쪽 비교 기준과 권고안 문장 — 지금은 가격 변동 위험 줄이기로 가정"
+  },
+  {
+   "id": "Q2",
+   "page": 9,
+   "question": "최종 결정은 어디에서 합니까?",
+   "options": [
+    "이사회",
+    "경영위원회",
+    "대표이사 결재"
+   ],
+   "affects": "9쪽 제목과 승인 사항 — 지금은 이사회로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 6,
+   "question": "검토한 대안은 몇 가지였습니까?",
+   "options": [
+    "2가지",
+    "3가지",
+    "4가지 이상"
+   ],
+   "affects": "6·7쪽 대안 수와 도식 — 지금은 3가지로 가정"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 720" data-pptx-master="innergen-master-13x9" data-pptx-master-name="이너젠 오리지널 13:9" data-pptx-layout="innergen-slim-ending" data-pptx-layout-name="이너젠 오리지널 슬림 마무리">
+<rect id="master-bg" x="0" y="0" width="1040" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+<line id="ending-top-rule" x1="35" y1="48" x2="1005" y2="48" stroke="#0F243F" stroke-width="2" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="ending-bottom-band" x="0" y="659" width="1040" height="61" fill="#0F243F"  data-pptx-layer="layout" data-pptx-editable="false"/>
+<image id="ending-logo" x="60" y="456" width="120" height="110" xlink:href="../images/innergen-logo-cover-blue.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="ending-message" data-pptx-placeholder="title" data-pptx-placeholder-bounds="85 198 875 106"><text id="ending-message-carrier" data-pptx-placeholder-carrier="true" x="92" y="271" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="47" font-weight="700" fill="#000000">{{CLOSING_MESSAGE}}</text></g>
+<g id="ending-subtitle" data-pptx-placeholder="subtitle" data-pptx-placeholder-idx="1" data-pptx-placeholder-bounds="90 320 830 95"><text id="ending-subtitle-carrier" data-pptx-placeholder-carrier="true" x="92" y="369" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="24" font-weight="400" fill="#808080">{{ENDING_SUBTITLE}}</text></g>
+</svg>

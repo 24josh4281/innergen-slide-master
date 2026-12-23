@@ -1,0 +1,138 @@
+{
+ "company": "한울소재(가상)",
+ "industry": "이차전지 소재",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "한울소재",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S02",
+   "page": 2,
+   "where": "중간 결과와 남은 과제",
+   "kind": "figure",
+   "value": "71%",
+   "replace_with": "원료 단계 비중"
+  },
+  {
+   "id": "S03",
+   "page": 2,
+   "where": "중간 결과와 남은 과제",
+   "kind": "figure",
+   "value": "9종",
+   "replace_with": "산정 대상 원료 종류 수"
+  },
+  {
+   "id": "S04",
+   "page": 2,
+   "where": "중간 결과와 남은 과제",
+   "kind": "figure",
+   "value": "3종",
+   "replace_with": "공급사 실측 자료를 받은 원료 수"
+  },
+  {
+   "id": "S05",
+   "page": 2,
+   "where": "중간 결과와 남은 과제",
+   "kind": "figure",
+   "value": "18.4kgCO2eq",
+   "replace_with": "제품 1kg당 탄소발자국 중간값"
+  },
+  {
+   "id": "S06",
+   "page": 3,
+   "where": "단계별 탄소발자국",
+   "kind": "figure",
+   "value": "13.1kgCO2eq",
+   "replace_with": "원료 단계 탄소발자국"
+  },
+  {
+   "id": "S07",
+   "page": 3,
+   "where": "단계별 탄소발자국",
+   "kind": "figure",
+   "value": "4.5kgCO2eq",
+   "replace_with": "제조 단계 탄소발자국"
+  },
+  {
+   "id": "S08",
+   "page": 3,
+   "where": "단계별 탄소발자국",
+   "kind": "figure",
+   "value": "0.8kgCO2eq",
+   "replace_with": "운송 단계 탄소발자국"
+  },
+  {
+   "id": "S09",
+   "page": 5,
+   "where": "검증까지의 추진 일정",
+   "kind": "date",
+   "value": "2027년 6월",
+   "replace_with": "공급사 자료 요청 시점"
+  },
+  {
+   "id": "S10",
+   "page": 5,
+   "where": "검증까지의 추진 일정",
+   "kind": "date",
+   "value": "2027년 8월",
+   "replace_with": "산정 보완 시점"
+  },
+  {
+   "id": "S11",
+   "page": 5,
+   "where": "검증까지의 추진 일정",
+   "kind": "date",
+   "value": "2027년 9월",
+   "replace_with": "내부 점검 시점"
+  },
+  {
+   "id": "S12",
+   "page": 5,
+   "where": "검증까지의 추진 일정",
+   "kind": "date",
+   "value": "2027년 10월",
+   "replace_with": "제3자 검증 시점"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 3,
+   "question": "산정 범위는 어디까지입니까?",
+   "options": [
+    "원료 취득부터 출하까지",
+    "사용·폐기 단계까지 전 과정",
+    "자사 제조 공정만"
+   ],
+   "affects": "3쪽 단계 구분 — 지금은 원료 취득부터 출하까지로 가정"
+  },
+  {
+   "id": "Q2",
+   "page": 2,
+   "question": "결과를 주로 어디에 씁니까?",
+   "options": [
+    "고객사 제출",
+    "해외 규제 대응",
+    "내부 감축 과제 발굴"
+   ],
+   "affects": "2쪽 남은 과제와 4쪽 사업 영향 — 지금은 고객사 제출로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 5,
+   "question": "제3자 검증을 받습니까?",
+   "options": [
+    "받는다",
+    "받지 않는다",
+    "고객사 요구에 따라 정한다"
+   ],
+   "affects": "5쪽 마지막 단계 — 지금은 받는 것으로 가정"
+  }
+ ]
+}

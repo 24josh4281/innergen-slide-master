@@ -1,0 +1,106 @@
+{
+ "company": "미래물류(가상)",
+ "industry": "물류",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "미래물류",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S02",
+   "page": 2,
+   "where": "분석 결과와 시사점",
+   "kind": "figure",
+   "value": "23곳",
+   "replace_with": "분석 대상 물류센터 수"
+  },
+  {
+   "id": "S03",
+   "page": 2,
+   "where": "분석 결과와 시사점",
+   "kind": "figure",
+   "value": "3곳",
+   "replace_with": "침수 위험이 높은 센터 수"
+  },
+  {
+   "id": "S04",
+   "page": 2,
+   "where": "분석 결과와 시사점",
+   "kind": "figure",
+   "value": "38%",
+   "replace_with": "고위험 센터의 자산 비중"
+  },
+  {
+   "id": "S05",
+   "page": 3,
+   "where": "위해별 연평균 예상 손실",
+   "kind": "figure",
+   "value": "41억 원",
+   "replace_with": "침수 연평균 예상 손실(거버닝 숫자와 같게)"
+  },
+  {
+   "id": "S06",
+   "page": 3,
+   "where": "위해별 연평균 예상 손실",
+   "kind": "figure",
+   "value": "17억 원",
+   "replace_with": "폭염 연평균 예상 손실"
+  },
+  {
+   "id": "S07",
+   "page": 3,
+   "where": "위해별 연평균 예상 손실",
+   "kind": "figure",
+   "value": "12억 원",
+   "replace_with": "태풍 연평균 예상 손실"
+  },
+  {
+   "id": "S08",
+   "page": 3,
+   "where": "위해별 연평균 예상 손실",
+   "kind": "figure",
+   "value": "6억 원",
+   "replace_with": "폭설 연평균 예상 손실"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 3,
+   "question": "손실은 어떤 기준으로 보십니까?",
+   "options": [
+    "연평균 예상 손실",
+    "최악의 해 손실(극한 사건)",
+    "자산 가치 대비 비율"
+   ],
+   "affects": "3쪽 막대의 단위와 거버닝 — 지금은 연평균 예상 손실로 가정"
+  },
+  {
+   "id": "Q2",
+   "page": 2,
+   "question": "분석 시점은 언제를 중심으로 봅니까?",
+   "options": [
+    "2030년",
+    "2050년",
+    "현재와 2050년 비교"
+   ],
+   "affects": "2·3쪽 분석 범위와 단위 — 지금은 2050년으로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 5,
+   "question": "결과를 주로 어디에 씁니까?",
+   "options": [
+    "투자·설비 보강 결정",
+    "기후공시",
+    "보험·입지 기준"
+   ],
+   "affects": "2쪽 시사점과 5쪽 대응 방향의 순서 — 지금은 설비 보강 결정으로 가정"
+  }
+ ]
+}

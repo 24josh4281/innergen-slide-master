@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 720" data-pptx-master="innergen-intro-master-13x9" data-pptx-master-name="이너젠 뉴 교육 13:9" data-pptx-layout="innergen-intro-ending" data-pptx-layout-name="이너젠 뉴 교육 맺음">
+<rect id="master-bg" x="0" y="0" width="1040" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="ending-bg" x="0" y="0" width="1040" height="720" fill="#0B1739" data-pptx-layer="layout" data-pptx-editable="false"/>
+<image id="ending-logo" x="48" y="40" width="80" height="50" xlink:href="../images/innergen-logo-footer-white.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="ending-rule" x="48" y="300" width="120" height="4" fill="#2F62F0" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="contact-panel" x="48" y="452" width="944" height="150" fill="#152959" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="ending-title" data-pptx-placeholder="title" data-pptx-placeholder-bounds="48 196 944 80"><text id="ending-title-carrier" data-pptx-placeholder-carrier="true" x="48" y="262" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="56" font-weight="700" fill="#FFFFFF">{{THANK_YOU}}</text></g>
+<g id="closing-message" data-pptx-placeholder="body" data-pptx-placeholder-idx="1" data-pptx-placeholder-bounds="48 318 944 110"><text id="closing-message-carrier" data-pptx-placeholder-carrier="true" x="48" y="356" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="24" font-weight="400" fill="#B8CBF9">{{CLOSING_MESSAGE}}</text></g>
+<g id="contact-info" data-pptx-placeholder="body" data-pptx-placeholder-idx="2" data-pptx-placeholder-bounds="76 468 888 118"><text id="contact-info-carrier" data-pptx-placeholder-carrier="true" x="76" y="506" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="20" font-weight="400" fill="#FFFFFF">{{CONTACT_INFO}}</text></g>
+</svg>

@@ -1,0 +1,114 @@
+{
+ "company": "다온시멘트(가상)",
+ "industry": "시멘트",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "다온시멘트",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S02",
+   "page": 2,
+   "where": "제안의 핵심",
+   "kind": "figure",
+   "value": "12MW",
+   "replace_with": "발전 설비 용량"
+  },
+  {
+   "id": "S03",
+   "page": 2,
+   "where": "제안의 핵심",
+   "kind": "figure",
+   "value": "4.8만 톤",
+   "replace_with": "예상 연 감축량"
+  },
+  {
+   "id": "S04",
+   "page": 2,
+   "where": "제안의 핵심",
+   "kind": "figure",
+   "value": "310억 원",
+   "replace_with": "설비 투자비"
+  },
+  {
+   "id": "S05",
+   "page": 3,
+   "where": "등록에서 인증까지",
+   "kind": "date",
+   "value": "2027년 6월",
+   "replace_with": "방법론 검토 시작 시점"
+  },
+  {
+   "id": "S06",
+   "page": 3,
+   "where": "등록에서 인증까지",
+   "kind": "date",
+   "value": "2027년 8월",
+   "replace_with": "사업계획서 작성 시점"
+  },
+  {
+   "id": "S07",
+   "page": 3,
+   "where": "등록에서 인증까지",
+   "kind": "date",
+   "value": "2027년 10월",
+   "replace_with": "타당성 평가 시점"
+  },
+  {
+   "id": "S08",
+   "page": 3,
+   "where": "등록에서 인증까지",
+   "kind": "date",
+   "value": "2028년 1월",
+   "replace_with": "등록 신청 시점"
+  },
+  {
+   "id": "S09",
+   "page": 3,
+   "where": "등록에서 인증까지",
+   "kind": "date",
+   "value": "2029년 1월",
+   "replace_with": "첫 인증 신청 시점"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 2,
+   "question": "인증받은 감축 실적은 어디에 쓰려고 하십니까?",
+   "options": [
+    "외부 판매",
+    "그룹 내 다른 사업장의 배출권 부족 충당",
+    "아직 정하지 않음"
+   ],
+   "affects": "2쪽 제안 내용과 기대 효과 — 지금은 판매와 그룹 내 활용을 함께 적음"
+  },
+  {
+   "id": "Q2",
+   "page": 3,
+   "question": "설비 투자는 어느 단계에 있습니까?",
+   "options": [
+    "검토 중(투자 결정 전)",
+    "투자 결정 완료",
+    "공사 중"
+   ],
+   "affects": "3·4쪽 절차와 추가성 위험 — 지금은 투자 결정 전으로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 5,
+   "question": "우리가 맡을 범위는 어디까지입니까?",
+   "options": [
+    "등록까지",
+    "등록과 첫 인증까지",
+    "사업 기간 전체"
+   ],
+   "affects": "5쪽 수행 범위 — 지금은 첫 인증까지로 가정"
+  }
+ ]
+}

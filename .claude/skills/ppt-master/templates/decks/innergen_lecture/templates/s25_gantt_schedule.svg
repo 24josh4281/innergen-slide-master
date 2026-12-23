@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 720" data-pptx-master="innergen-intro-master-13x9" data-pptx-master-name="이너젠 뉴 교육 13:9" data-pptx-layout="innergen-intro-gantt-schedule" data-pptx-layout-name="이너젠 뉴 교육 추진 일정 간트">
+<rect id="master-bg" x="0" y="0" width="1040" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="top-rule" x="0" y="0" width="1040" height="3" fill="#2F62F0" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="governing-box" x="48" y="61.9" width="944" height="44" rx="5" ry="5" fill="#F3F6FF" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="gantt-head" x="48" y="120" width="944" height="40.21" fill="#0B1739" data-pptx-layer="layout" data-pptx-editable="false"/>
+<text id="gantt-head-task" x="148" y="146.75" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#FFFFFF" data-pptx-layer="layout" data-pptx-editable="false">업무</text>
+<line id="week-1-1" x1="294.5" y1="160.21" x2="294.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-1-2" x1="341" y1="160.21" x2="341" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-1-3" x1="387.5" y1="160.21" x2="387.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="month-2-sep" x1="434" y1="120" x2="434" y2="562.26" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-2-1" x1="480.5" y1="160.21" x2="480.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-2-2" x1="527" y1="160.21" x2="527" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-2-3" x1="573.5" y1="160.21" x2="573.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="month-3-sep" x1="620" y1="120" x2="620" y2="562.26" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-3-1" x1="666.5" y1="160.21" x2="666.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-3-2" x1="713" y1="160.21" x2="713" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-3-3" x1="759.5" y1="160.21" x2="759.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="month-4-sep" x1="806" y1="120" x2="806" y2="562.26" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-4-1" x1="852.5" y1="160.21" x2="852.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-4-2" x1="899" y1="160.21" x2="899" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="week-4-3" x1="945.5" y1="160.21" x2="945.5" y2="517.59" stroke="#DFE7FF" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="gantt-task-sep" x1="248" y1="120" x2="248" y2="562.26" stroke="#0B1739" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="row-1-rule" x1="48" y1="220.51" x2="992" y2="220.51" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="row-2-zebra" x="48" y="220.51" width="944" height="60.31" fill="#F3F6FF" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="row-2-rule" x1="48" y1="280.82" x2="992" y2="280.82" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="row-3-rule" x1="48" y1="341.13" x2="992" y2="341.13" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="row-4-zebra" x="48" y="341.13" width="944" height="60.31" fill="#F3F6FF" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="row-4-rule" x1="48" y1="401.44" x2="992" y2="401.44" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="row-5-rule" x1="48" y1="461.74" x2="992" y2="461.74" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="row-6-zebra" x="48" y="461.74" width="944" height="60.31" fill="#F3F6FF" data-pptx-layer="layout" data-pptx-editable="false"/>
+<line id="row-6-rule" x1="48" y1="522.05" x2="992" y2="522.05" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="milestone-row" x="48" y="522.05" width="944" height="40.21" fill="#EEF2FF" data-pptx-layer="layout" data-pptx-editable="false"/>
+<text id="milestone-label" x="148" y="547.68" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739" data-pptx-layer="layout" data-pptx-editable="false">보고·행사</text>
+<line id="footer-line" x1="48" y1="648" x2="992" y2="648" stroke="#E2E8F0" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+<image id="footer-logo" x="48" y="660" width="40" height="40" xlink:href="../images/innergen-logo-cover-blue.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="bar-1" x="252" y="176.96" width="178" height="26.8" fill="#2F62F0"/>
+<rect id="bar-2" x="345" y="237.27" width="224" height="26.8" fill="#7B9BF7"/>
+<rect id="bar-3" x="531" y="297.57" width="178" height="26.8" fill="#7B9BF7"/>
+<rect id="bar-4" x="624" y="357.88" width="224" height="26.8" fill="#2F62F0"/>
+<rect id="bar-5" x="810" y="418.19" width="178" height="26.8" fill="#7B9BF7"/>
+<rect id="bar-6" x="717" y="478.5" width="271" height="26.8" fill="#2F62F0"/>
+<path id="milestone-1-mark" d="M 294 530.99 L 303 542.16 L 294 553.32 L 285 542.16 Z" fill="#0B1739"/>
+<path id="milestone-2-mark" d="M 620 530.99 L 629 542.16 L 620 553.32 L 611 542.16 Z" fill="#0B1739"/>
+<path id="milestone-3-mark" d="M 946 530.99 L 955 542.16 L 946 553.32 L 937 542.16 Z" fill="#0B1739"/>
+<g id="content-title" data-pptx-placeholder="title" data-pptx-placeholder-bounds="48 14 832 36"><text id="content-title-carrier" data-pptx-placeholder-carrier="true" x="48" y="44" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="24" font-weight="700" fill="#0B1739">{{PAGE_TITLE}}</text></g>
+<g id="key-message" data-pptx-placeholder="body" data-pptx-placeholder-idx="90" data-pptx-placeholder-bounds="60 67.9 920 32"><text id="key-message-carrier" data-pptx-placeholder-carrier="true" x="520" y="90.7" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="22" font-weight="700" fill="#000000" text-anchor="middle" data-governing-emphasis-color="#A4C700">{{KEY_MESSAGE}}</text></g>
+<g id="month-1" data-pptx-placeholder="body" data-pptx-placeholder-idx="1" data-pptx-placeholder-bounds="248 120 186 40.21"><text id="month-1-carrier" data-pptx-placeholder-carrier="true" x="341" y="146.75" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">{{MONTH_1}}</text></g>
+<g id="month-2" data-pptx-placeholder="body" data-pptx-placeholder-idx="2" data-pptx-placeholder-bounds="434 120 186 40.21"><text id="month-2-carrier" data-pptx-placeholder-carrier="true" x="527" y="146.75" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">{{MONTH_2}}</text></g>
+<g id="month-3" data-pptx-placeholder="body" data-pptx-placeholder-idx="3" data-pptx-placeholder-bounds="620 120 186 40.21"><text id="month-3-carrier" data-pptx-placeholder-carrier="true" x="713" y="146.75" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">{{MONTH_3}}</text></g>
+<g id="month-4" data-pptx-placeholder="body" data-pptx-placeholder-idx="4" data-pptx-placeholder-bounds="806 120 186 40.21"><text id="month-4-carrier" data-pptx-placeholder-carrier="true" x="899" y="146.75" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">{{MONTH_4}}</text></g>
+<g id="task-1" data-pptx-placeholder="body" data-pptx-placeholder-idx="5" data-pptx-placeholder-bounds="56 160.21 184 60.31"><text id="task-1-carrier" data-pptx-placeholder-carrier="true" x="56" y="197" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{TASK_1}}</text></g>
+<g id="task-2" data-pptx-placeholder="body" data-pptx-placeholder-idx="6" data-pptx-placeholder-bounds="56 220.51 184 60.31"><text id="task-2-carrier" data-pptx-placeholder-carrier="true" x="56" y="257.31" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{TASK_2}}</text></g>
+<g id="task-3" data-pptx-placeholder="body" data-pptx-placeholder-idx="7" data-pptx-placeholder-bounds="56 280.82 184 60.31"><text id="task-3-carrier" data-pptx-placeholder-carrier="true" x="56" y="317.62" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{TASK_3}}</text></g>
+<g id="task-4" data-pptx-placeholder="body" data-pptx-placeholder-idx="8" data-pptx-placeholder-bounds="56 341.13 184 60.31"><text id="task-4-carrier" data-pptx-placeholder-carrier="true" x="56" y="377.93" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{TASK_4}}</text></g>
+<g id="task-5" data-pptx-placeholder="body" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="56 401.44 184 60.31"><text id="task-5-carrier" data-pptx-placeholder-carrier="true" x="56" y="438.23" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{TASK_5}}</text></g>
+<g id="task-6" data-pptx-placeholder="body" data-pptx-placeholder-idx="10" data-pptx-placeholder-bounds="56 461.74 184 60.31"><text id="task-6-carrier" data-pptx-placeholder-carrier="true" x="56" y="498.54" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{TASK_6}}</text></g>
+<g id="milestone-1" data-pptx-placeholder="body" data-pptx-placeholder-idx="11" data-pptx-placeholder-bounds="214 524.29 160 35.74"><text id="milestone-1-carrier" data-pptx-placeholder-carrier="true" x="294" y="575.6" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{MILESTONE_1}}</text></g>
+<g id="milestone-2" data-pptx-placeholder="body" data-pptx-placeholder-idx="12" data-pptx-placeholder-bounds="540 524.29 160 35.74"><text id="milestone-2-carrier" data-pptx-placeholder-carrier="true" x="620" y="575.6" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{MILESTONE_2}}</text></g>
+<g id="milestone-3" data-pptx-placeholder="body" data-pptx-placeholder-idx="13" data-pptx-placeholder-bounds="900 524.29 92 35.74"><text id="milestone-3-carrier" data-pptx-placeholder-carrier="true" x="946" y="575.6" text-anchor="middle" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="700" fill="#0B1739">{{MILESTONE_3}}</text></g>
+<g id="schedule-note" data-pptx-placeholder="body" data-pptx-placeholder-idx="14" data-pptx-placeholder-bounds="48 584.59 944 26.8"><text id="schedule-note-carrier" data-pptx-placeholder-carrier="true" x="48" y="604.64" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="400" fill="#64748B">{{SCHEDULE_NOTE}}</text></g>
+<g id="source-note" data-pptx-placeholder="body" data-pptx-placeholder-idx="91" data-pptx-placeholder-bounds="48 614 944 22"><text id="source-note-carrier" data-pptx-placeholder-carrier="true" x="48" y="630" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="400" fill="#64748B">{{SOURCE}}</text></g>
+<g id="footer-section" data-pptx-placeholder="footer" data-pptx-placeholder-bounds="98 672 600 22"><text id="footer-section-carrier" data-pptx-placeholder-carrier="true" x="98" y="686" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="12" font-weight="400" fill="#64748B">{{SECTION_NAME}}</text></g>
+<g id="page-number" data-pptx-placeholder="slide-number" data-pptx-placeholder-bounds="912 672 80 22"><text id="page-number-carrier" data-pptx-placeholder-carrier="true" x="992" y="686" text-anchor="end" font-family='Pretendard, "Malgun Gothic", sans-serif' font-size="13.33" font-weight="400" fill="#64748B">{{PAGE_NUM}}</text></g>
+</svg>

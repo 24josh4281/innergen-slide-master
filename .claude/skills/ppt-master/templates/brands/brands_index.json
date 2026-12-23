@@ -1,0 +1,18 @@
+{
+  "apple": {
+    "summary": "Apple 계열 모노크롬 미니멀 아이덴티티 — 잉크 단일 시그널, 서피스 반전 강조, 조용한 프리미엄 보이스",
+    "primary_color": "#1D1D1F"
+  },
+  "innercarry": {
+    "summary": "INNerCarry product presentation identity extracted from the user-supplied introduction PPTX",
+    "primary_color": "#0B1739"
+  },
+  "innergen": {
+    "summary": "INNerGEN Korean ESG, climate, CDP, inventory, reduction and compliance consulting identity extracted from local reference PPTX files",
+    "primary_color": "#0F243F"
+  },
+  "mckinsey": {
+    "summary": "McKinsey consulting-style identity — 전략 보고/분석 브리핑, 네이비 구조색 + 시안 포인트, 액션 타이틀 보이스",
+    "primary_color": "#0F2A4A"
+  }
+}

@@ -1,0 +1,180 @@
+{
+ "company": "새론전자(가상)",
+ "industry": "전자부품",
+ "base_color": "#000000",
+ "items": [
+  {
+   "id": "S01",
+   "page": 1,
+   "where": "표지 부제",
+   "kind": "company",
+   "value": "새론전자",
+   "replace_with": "실제 기업명('(가상)' 표기도 함께 지움)"
+  },
+  {
+   "id": "S02",
+   "page": 2,
+   "where": "결론과 결정 사항",
+   "kind": "date",
+   "value": "2028년",
+   "replace_with": "첫 공시 대상 회계연도"
+  },
+  {
+   "id": "S03",
+   "page": 2,
+   "where": "결론과 결정 사항",
+   "kind": "figure",
+   "value": "42개",
+   "replace_with": "진단한 공시 요구 항목 수"
+  },
+  {
+   "id": "S04",
+   "page": 2,
+   "where": "결론과 결정 사항",
+   "kind": "figure",
+   "value": "21개",
+   "replace_with": "준비된 항목 수"
+  },
+  {
+   "id": "S05",
+   "page": 2,
+   "where": "결론과 결정 사항",
+   "kind": "figure",
+   "value": "6곳",
+   "replace_with": "배출량이 집계되지 않는 종속기업 수"
+  },
+  {
+   "id": "S06",
+   "page": 2,
+   "where": "결론과 결정 사항",
+   "kind": "figure",
+   "value": "4명",
+   "replace_with": "전담 조직 배치 인원",
+   "linked": [
+    "S13"
+   ]
+  },
+  {
+   "id": "S07",
+   "page": 2,
+   "where": "결론과 결정 사항",
+   "kind": "figure",
+   "value": "6억 원",
+   "replace_with": "집계 시스템 구축 예산",
+   "linked": [
+    "S14"
+   ]
+  },
+  {
+   "id": "S08",
+   "page": 2,
+   "where": "결론과 결정 사항",
+   "kind": "date",
+   "value": "2027년 12월",
+   "replace_with": "시범 공시 완료 목표 시점",
+   "linked": [
+    "S15"
+   ]
+  },
+  {
+   "id": "S09",
+   "page": 3,
+   "where": "영역별 준비율",
+   "kind": "figure",
+   "value": "63%",
+   "replace_with": "거버넌스 영역 준비율"
+  },
+  {
+   "id": "S10",
+   "page": 3,
+   "where": "영역별 준비율",
+   "kind": "figure",
+   "value": "45%",
+   "replace_with": "전략 영역 준비율"
+  },
+  {
+   "id": "S11",
+   "page": 3,
+   "where": "영역별 준비율",
+   "kind": "figure",
+   "value": "50%",
+   "replace_with": "위험 관리 영역 준비율"
+  },
+  {
+   "id": "S12",
+   "page": 3,
+   "where": "영역별 준비율",
+   "kind": "figure",
+   "value": "36%",
+   "replace_with": "지표와 목표 영역 준비율"
+  },
+  {
+   "id": "S13",
+   "page": 5,
+   "where": "경영위원회 승인 사항",
+   "kind": "figure",
+   "value": "4명",
+   "replace_with": "전담 조직 배치 인원",
+   "linked": [
+    "S06"
+   ]
+  },
+  {
+   "id": "S14",
+   "page": 5,
+   "where": "경영위원회 승인 사항",
+   "kind": "figure",
+   "value": "6억 원",
+   "replace_with": "집계 시스템 구축 예산",
+   "linked": [
+    "S07"
+   ]
+  },
+  {
+   "id": "S15",
+   "page": 5,
+   "where": "경영위원회 승인 사항",
+   "kind": "date",
+   "value": "2027년 12월",
+   "replace_with": "시범 공시 완료 목표 시점",
+   "linked": [
+    "S08"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "page": 3,
+   "question": "준비 수준은 어떤 기준으로 나누어 보셨습니까?",
+   "options": [
+    "공시기준의 네 영역(거버넌스·전략·위험 관리·지표와 목표)",
+    "부서별",
+    "사업장·종속기업별"
+   ],
+   "affects": "3쪽 막대의 구분 — 지금은 공시기준의 네 영역으로 가정"
+  },
+  {
+   "id": "Q2",
+   "page": 5,
+   "question": "최종 결정은 어디에서 합니까?",
+   "options": [
+    "경영위원회",
+    "이사회",
+    "대표이사 결재"
+   ],
+   "affects": "5쪽 제목과 승인 사항 — 지금은 경영위원회로 가정"
+  },
+  {
+   "id": "Q3",
+   "page": 4,
+   "question": "가장 먼저 갖추려는 것은 무엇입니까?",
+   "options": [
+    "연결 기준 배출량 집계",
+    "시나리오 분석·재무 영향",
+    "조직·내부 통제"
+   ],
+   "affects": "2·4쪽 권고안의 순서 — 지금은 연결 기준 배출량 집계로 가정"
+  }
+ ]
+}
